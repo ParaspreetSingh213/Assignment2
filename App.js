@@ -3,6 +3,8 @@
 // imports
 import React, { createContext, useState } from 'react';
 import { View, Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // context
 const StatisticsContext = createContext(null);
@@ -27,13 +29,28 @@ const StatisticsProvider = ({ children }) => {
   );
 };
 
+// screens
+const HomeScreen = () => (
+  <View><Text>Home</Text></View>
+);
+
+const StatisticsScreen = () => (
+  <View><Text>Statistics</Text></View>
+);
+
+// navigation
+const Stack = createNativeStackNavigator();
+
 // app
 export default function App() {
   return (
     <StatisticsProvider>
-      <View>
-        <Text>App Started</Text>
-      </View>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Statistics" component={StatisticsScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </StatisticsProvider>
   );
 }
