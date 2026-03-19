@@ -1,9 +1,9 @@
 // Paraspreet Singh - 991799793
 
 // imports
-import React, { createContext, useState } from 'react';
-import { View, Text } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import React, { useState, createContext, useContext, useCallback } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // context
@@ -29,11 +29,39 @@ const StatisticsProvider = ({ children }) => {
   );
 };
 
-// screens
-const HomeScreen = () => (
-  <View><Text>Home</Text></View>
-);
+// home screen
+const HomeScreen = ({ navigation }) => {
+  const { updateStats } = useContext(StatisticsContext);
+  const [number, setNumber] = useState('...');
 
+  useFocusEffect(
+    useCallback(() => {
+      setNumber('...');
+    }, [])
+  );
+
+  const generateNumber = () => {
+    const num = Math.floor(Math.random() * 9) + 1;
+    setNumber(num.toString());
+    updateStats(num);
+  };
+
+  return (
+    <View>
+      <Text>{number}</Text>
+
+      <TouchableOpacity onPress={generateNumber}>
+        <Text>Generate</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity onPress={() => navigation.navigate('Statistics')}>
+        <Text>View Statistics</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+// statistics screen
 const StatisticsScreen = () => (
   <View><Text>Statistics</Text></View>
 );
