@@ -2,7 +2,7 @@
 
 // imports
 import React, { useState, createContext, useContext, useCallback } from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -47,16 +47,18 @@ const HomeScreen = ({ navigation }) => {
   };
 
   return (
-    <View>
-      <Text>{number}</Text>
+    <View style={styles.container}>
+      <Text style={styles.display}>{number}</Text>
 
-      <TouchableOpacity onPress={generateNumber}>
-        <Text>Generate</Text>
-      </TouchableOpacity>
+      <View style={styles.row}>
+        <TouchableOpacity style={styles.button} onPress={generateNumber}>
+          <Text style={styles.text}>Generate</Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.navigate('Statistics')}>
-        <Text>View Statistics</Text>
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Statistics')}>
+          <Text style={styles.text}>View Statistics</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -72,23 +74,26 @@ const StatisticsScreen = ({ navigation }) => {
   }));
 
   return (
-    <View>
+    <View style={styles.container}>
       <FlatList
         data={data}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <Text>
+          <Text style={styles.stat}>
             Number {item.number}: {item.count} times
           </Text>
         )}
       />
 
-      <TouchableOpacity onPress={clearStats}>
-        <Text>Clear Statistics</Text>
-      </TouchableOpacity>
+      <View style={styles.row}>
+        <TouchableOpacity style={styles.button} onPress={clearStats}>
+          <Text style={styles.text}>Clear Statistics</Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.navigate('Home')}>
-        <Text>Back to Home</Text>
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Home')}>
+          <Text style={styles.text}>Back to Home</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -96,16 +101,59 @@ const StatisticsScreen = ({ navigation }) => {
 // navigation
 const Stack = createNativeStackNavigator();
 
-// app
 export default function App() {
   return (
     <StatisticsProvider>
       <NavigationContainer>
-        <Stack.Navigator>
-          <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="Statistics" component={StatisticsScreen} />
+        <Stack.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: '#7f5539' },
+            headerTintColor: '#fff'
+          }}
+        >
+          <Stack.Screen
+            name="Home"
+            component={HomeScreen}
+            options={{ title: 'Random Number Generator' }}
+          />
+          <Stack.Screen
+            name="Statistics"
+            component={StatisticsScreen}
+            options={{ title: 'Statistics' }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </StatisticsProvider>
   );
-}
+};
+
+// styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#b08968',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  display: {
+    fontSize: 60,
+    color: '#fff',
+    marginBottom: 40
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 10
+  },
+  button: {
+    backgroundColor: '#7f5539',
+    padding: 10,
+    borderRadius: 5
+  },
+  text: {
+    color: '#fff'
+  },
+  stat: {
+    color: '#fff',
+    margin: 5
+  }
+});
